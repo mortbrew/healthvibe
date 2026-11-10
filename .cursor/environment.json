@@ -1,0 +1,4 @@
+{
+  "name": "healthvibe",
+  "install": "set -euo pipefail\nif ! command -v cc >/dev/null 2>&1; then sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config ca-certificates curl; fi\nif ! command -v cargo >/dev/null 2>&1; then curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal --component rustfmt,clippy; fi\nif [ -x \"$HOME/.cargo/bin/cargo\" ]; then for b in cargo rustc rustdoc rustup rustfmt cargo-fmt cargo-clippy clippy-driver; do [ -e \"$HOME/.cargo/bin/$b\" ] && sudo ln -sfn \"$HOME/.cargo/bin/$b\" \"/usr/local/bin/$b\"; done; fi\ncargo fetch --locked\ncd web && npm ci\n"
+}
