@@ -40,6 +40,7 @@ Run only the tests that cover what you changed, then report a few-line pass/fail
 
 ## Conventions
 
+- Check `vision.md` before deciding a change; escalate anything it doesn't clearly cover to Toby (Captain decision hold).
 - Show only imported Apple Health data. Do not add derived analysis, computed awards, or inferred metrics.
 - Never commit real health data. Fixtures and `scripts/gen_synthetic_export.py` are synthetic demo data only. Exports (`export.xml`, `export.zip`, `apple_health_export/`), `appdata/`, and database files stay untracked.
 - Privacy is per user. Dates and “today” follow that user’s time zone (`profiles.timezone`), not the server’s.
